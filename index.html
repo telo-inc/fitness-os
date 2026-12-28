@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu fitness OS</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("assets/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+/* One unit for everything: the page is drawn for 1440 by 900 and scales with the window. */
+html { font-size: min(1.1111vw, 1.7778vh); }
+* { box-sizing: border-box; margin: 0; }
+body { --hot: #ff9a5c; background: #030305; color: #f6efe6; font: 500 1.125rem/1.3 "Archivo", system-ui, sans-serif; height: 100vh; overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+.s-coracao { --hot: #ff6a4d; } .s-treino { --hot: #ffb53d; } .s-sono { --hot: #a9b4ff; } .s-analise { --hot: #55dbe0; } .s-comida { --hot: #b4ec62; } .s-prova { --hot: #ff7a98; }
+#body, #lines { position: fixed; inset: 0; width: 100%; height: 100%; }
+#lines { pointer-events: none; } #lines path { fill: none; stroke: var(--hot); stroke-width: 1.5; opacity: .75; } #lines circle { fill: var(--hot); } #lines text { fill: #cfc6bc; font: 600 1.05rem "Archivo"; text-anchor: middle; }
+.dim { color: #b9b1a8; } b { font-weight: 700; color: #fff; }
+.num { font-weight: 640; font-stretch: 80%; letter-spacing: -.04em; line-height: .84; font-variant-numeric: tabular-nums; color: #fff; }
+.num small { font-size: .44em; letter-spacing: 0; margin: 0 .1em 0 .14em; font-weight: 580; color: #d8cfc4; }
+
+header { position: fixed; inset: 0 0 auto; padding: 1.4rem 2rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; transition: opacity .8s .4s; }
+header strong { font-weight: 750; font-stretch: 118%; font-size: 1.3rem; letter-spacing: -.02em; }
+header time { justify-self: end; font-variant-numeric: tabular-nums; font-size: 1.2rem; }
+nav { display: flex; gap: .1rem; padding: .3rem; border-radius: 9rem; background: #151312e0; border: 1px solid #ffffff17; }
+nav button { all: unset; cursor: pointer; padding: .5rem 1.05rem; border-radius: 9rem; font-size: 1.2rem; color: #c9c0b6; transition: color .3s, background .3s; }
+nav button[aria-current=true] { color: #0b0908; background: var(--hot); font-weight: 680; }
+nav button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.off { opacity: 0; pointer-events: none; transition: opacity .2s !important; }
+
+section { position: fixed; inset: 0; opacity: 0; pointer-events: none; transition: opacity .2s; }
+section.on { opacity: 1; }
+.col { position: absolute; top: 6rem; bottom: 2rem; width: 25rem; display: flex; flex-direction: column; gap: .9rem; } .col.l { left: 2rem; } .col.r { right: 2rem; }
+.row { position: absolute; left: 2rem; right: 2rem; bottom: 2rem; display: grid; gap: .9rem; }
+.card { background: #151211b8; border: 1px solid #ffffff17; border-radius: 1.4rem; padding: 1.15rem 1.3rem 1.2rem; opacity: 0; translate: 0 1rem; min-height: 0; }
+.on .card { opacity: 1; translate: none; transition: opacity .55s calc(.3s + var(--i, 0) * .07s), translate .7s calc(.3s + var(--i, 0) * .07s) cubic-bezier(.2, .8, .2, 1); }
+.boot .on .card { transition-delay: calc(1.25s + var(--i, 0) * .09s); } .boot header { transition-delay: 1.2s; }
+.grow { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.fill { flex: 1; min-height: 0; } .fill svg { height: 100%; } .grow > .list { flex: 1; align-content: space-between; } .zones div { border: 0; padding: .2rem 0; align-items: center; }
+.card h3 { font-size: 1.125rem; font-weight: 620; display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; } .card h3 span { font-weight: 500; color: #b9b1a8; }
+.hero { font-size: 8.6rem; margin-left: -.03em; } .hero small { color: var(--hot); font-size: .4em; } .mid { font-size: 3.5rem; }
+h2 { font-size: 2.05rem; line-height: 1.05; font-weight: 660; letter-spacing: -.03em; color: #fff; }
+.ring { display: flex; align-items: center; gap: 1.3rem; } .ring svg { width: 11.5rem; flex: none; }
+.list { display: grid; } .list div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .2rem 1rem; padding: .5rem 0; border-top: 1px solid #ffffff14; } .list div:first-child { border: 0; padding-top: 0; } .list div:last-child { padding-bottom: 0; }
+.list .num { font-size: 1.6rem; letter-spacing: -.02em; line-height: 1; } .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .6rem; }
+.pair { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; }
+svg.c { display: block; width: 100%; overflow: visible; } svg.c text { fill: #b9b1a8; font: 550 15px "Archivo"; }
+.done { color: #b9b1a8; } .tick { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: .4rem; border: 1.5px solid #ffffff55; margin-right: .7rem; vertical-align: -.2rem; } .tick.y { background: var(--hot); border-color: var(--hot); } .tick.y::after { content: ""; width: .6rem; height: .3rem; border: solid #0b0908; border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -.08rem; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; } .cal i { font-style: normal; text-align: center; font-size: .95rem; color: #b9b1a8; } .cal u { text-decoration: none; height: 2.35rem; border-radius: .5rem; background: #ffffff0d; display: grid; place-items: center; font-size: 1rem; color: #b9b1a8; } .cal u.t { color: #0b0908; font-weight: 680; } .cal u.now { outline: 2px solid #fff; outline-offset: 1px; }
+.phase { display: flex; gap: .3rem; } .phase div { min-width: max-content; font-size: 1rem; color: #b9b1a8; } .phase div::before { content: ""; display: block; height: 1rem; border-radius: .3rem; background: #ffffff24; margin-bottom: .45rem; } .phase div.now { color: #fff; font-weight: 650; } .phase div.now::before { background: var(--hot); }
+.bar { transform-box: fill-box; transform-origin: bottom; } .on .bar { animation: up .7s calc(.45s + var(--b, 0) * .018s) cubic-bezier(.2, .8, .2, 1) both; } @keyframes up { from { transform: scaleY(0); } }
+.draw { stroke-dasharray: 1; } .on .draw { animation: draw 1.3s .45s ease-out both; } @keyframes draw { from { stroke-dashoffset: 1; } }
+
+#ask { display: grid; place-items: center; } #ask p { font-size: 5.6rem; font-weight: 640; letter-spacing: -.045em; color: #fff; text-shadow: 0 0 3rem #030305, 0 0 1.4rem #030305; }
+#ask p::after { content: ""; display: inline-block; width: .07em; height: .86em; margin-left: .08em; vertical-align: -.1em; background: var(--hot); animation: blink 1.06s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+#end { display: grid; justify-items: center; align-content: start; padding-top: 4.4rem; text-align: center; transition: opacity .2s; } #end.on { transition: opacity .6s .4s; }
+#end h2 { font-size: 7.4rem; letter-spacing: -.05em; } #end em { font-style: normal; color: var(--hot); } #end p { font-size: 2.6rem; margin-top: .7rem; font-weight: 560; }
+.film, .film * { cursor: none !important; }
+#note { position: fixed; left: 2rem; right: 2rem; bottom: .4rem; text-align: center; font-size: .95rem; color: #b9b1a8; } .film #note { display: none; }
+</style>
+</head>
+<body>
+<canvas id="body" aria-hidden="true"></canvas>
+<svg id="lines" aria-hidden="true"></svg>
+<header id="bar" class="off"><strong>fitness os</strong><nav id="nav"></nav><time id="clock"></time></header>
+<main id="main"></main>
+<p id="note" hidden></p>
+<script src="example.js"></script>
+<script src="data.js" onerror="void 0"></script>
+<script src="reader.js"></script>
+<script src="body.js"></script>
+<script src="os.js"></script>
+</body>
+</html>
