@@ -4,8 +4,9 @@ This folder draws one person's training, sleep, heart, food and next race around
 points of light. `index.html` opens by double click: no server, no build step, no network request.
 Without `data.js` it shows made-up numbers.
 
-Talk to the person in the language they write in. The page itself is in Brazilian Portuguese; if they
-use another language, offer to translate the texts in `os.js` and `index.html`.
+Talk to the person in the language they write in. The page speaks Portuguese and English: write `lang` in
+`data.js` (`"pt"` or `"en"`) to match them. For another language use `"en"` and offer to translate the
+English half of each `tr(pt, en)` in `os.js`.
 
 The person may not be technical. Use short sentences, run the commands for them, and give one step at a
 time when only they can do it.
@@ -91,6 +92,7 @@ time when only they can do it.
 window.MY_DATA = {
   generated_at: "2027-01-15T07:05:00-03:00", // local time now, with the offset the sessions carry
   today: "2027-01-15",
+  lang: "en",                                // "pt" or "en", the language of the page
   name: null,
   profile: { age: 34, sex: "female" },       // "male" or "female"; leave out unless they gave both
   headline: null,
@@ -153,7 +155,8 @@ Keep three things: it opens from the file with no server, it makes no network re
 reading `data.js`, so a refresh never breaks their changes. The layout is drawn for a computer window.
 
 `index.html#gravar` plays the whole tour by itself for recording the screen: `f` for full screen, Enter to
-start, `r` to go back. The arrow keys take over.
+start, `r` to go back. The arrow keys take over. `index.html#record` is the same in English, opening on the
+body already running.
 
 ## Privacy
 

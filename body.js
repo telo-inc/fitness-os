@@ -149,6 +149,7 @@ window.createBody = function (canvas, year = []) {
 	const warm = { body: [.93, .84, .72], rim: [1, .55, .28] }, scene = o => ({ pose: stand, form: 1, alpha: 1, heart: 1, beat: 1, run: 0, lie: 0, fill: 0, year: 0, sway: 0, ...warm, ...o });
 	const SCENES = {
 		prompt: scene({ cam: [0, 4, 4.6, .92], form: 0, body: [.55, .62, .80], rim: [1, .72, .45], heart: 0 }),
+		opening: scene({ pose: run, cam: [38, 3, 4.3, .80], body: [1, .80, .42], rim: [1, .46, .10], heart: 1.2, beat: 2.6, run: 1 }), // #record: the figure is already running behind the request
 		hoje: scene({ cam: [-14, 3, 4.35, .915], sway: 1 }),
 		treino: scene({ pose: run, cam: [66, 3, 4.75, .84], body: [1, .80, .42], rim: [1, .46, .10], heart: .8, beat: 2.6, run: 1 }),
 		analise: scene({ pose: run, cam: [152, 7, 4.75, .84], body: [.45, .92, .86], rim: [.20, .78, 1], heart: .8, beat: 2.6, run: 1 }),
@@ -262,5 +263,5 @@ window.createBody = function (canvas, year = []) {
 	const SPOTS = { head: [2, [.05, 1.72, .05]], heart: [1, [.03, 1.32, .08]], lungs: [1, [.105, 1.235, .07]], legs: [7, [.16, .66, .05]] };
 	const spot = n => { const [b, p] = SPOTS[n], q = at(state.vp, at(state.w[b], p)); return [q[0] / q[3] * .5 + .5, .5 - q[1] / q[3] * .5]; };
 	const month = m => { const an = (m + .5) / 12 * 2 * PI - PI / 2, q = at(state.vp, [cos(an) * 1.98, 0, sin(an) * 1.98]); return [q[0] / q[3] * .5 + .5, .5 - q[1] / q[3] * .5]; };
-	return { play, frame, spot, month, vitals: v => Object.assign(V, v), turn: v => { turnTo = v; }, reset: () => { from = null; cur = null; to = "prompt"; } };
+	return { play, frame, spot, month, vitals: v => Object.assign(V, v), turn: v => { turnTo = v; }, reset: (name = "prompt") => { from = null; cur = null; to = name; } };
 };

@@ -1,5 +1,18 @@
 # Fitness OS: o seu corpo, com os seus números
 
+**In English:** training, sleep, heart, food and your next race around a body made of light, built with your
+own Apple Health data. The page opens in English in an English browser. To set it up, paste this into Claude
+Code, Codex or Cursor, on your computer:
+
+```
+Set up my fitness OS. Download https://github.com/telo-inc/fitness-os, read its AGENTS.md and follow it.
+Show me the page with example numbers first, then help me connect telo so it uses my own data.
+```
+
+More at [telo.health/fitness-os](https://telo.health/fitness-os). Everything below is in Portuguese.
+
+---
+
 Treino, sono, coração, comida e a próxima prova em volta de um corpo feito de luz. Ele corre com os
 seus treinos, dorme com o seu sono e enche com o que você comeu.
 

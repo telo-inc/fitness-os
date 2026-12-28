@@ -1,10 +1,13 @@
 // Números de exemplo, gerados a partir da data de hoje. Não são de ninguém.
 // Os seus ficam em data.js, que a sua IA escreve.
+// The page speaks Portuguese to a browser in Portuguese and English to the rest; #gravar and #record fix it for filming.
+window.LANG = /gravar/.test(location.hash) ? "pt" : /record/.test(location.hash) ? "en" : /^pt/i.test(navigator.language) ? "pt" : "en";
 window.EXEMPLO = (() => {
+	const EN = window.LANG === "en", tr = (pt, en) => EN ? en : pt;
 	let seed = 20270101;
 	const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296, around = (m, s) => m + (rnd() - .5) * 2 * s, pad = n => String(n).padStart(2, "0");
 	const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, now = new Date(), ago = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() - n);
-	const TITLE = { running: ["Rodagem leve", "Tiros de 800 m", "Longão"], strength: ["Força"], swimming: ["Natação"], cycling: ["Pedal"] };
+	const TITLE = { running: [tr("Rodagem leve", "Easy run"), tr("Tiros de 800 m", "800 m repeats"), tr("Longão", "Long run")], strength: [tr("Força", "Strength")], swimming: [tr("Natação", "Swim")], cycling: [tr("Pedal", "Ride")] };
 	// A week: Sunday long run, Monday off, Tuesday easy, Wednesday strength, Thursday intervals, Friday swim, Saturday ride.
 	const plan = [["running", 96, 2, 5.45], null, ["running", 48, 0, 5.6], ["strength", 52, 0], ["running", 56, 1, 5.05], ["swimming", 42, 0], ["cycling", 88, 0]];
 	const workouts = [], load = []; let ctl = 26, atl = 26;
@@ -25,17 +28,17 @@ window.EXEMPLO = (() => {
 		nights.push({ date, start: t(bed), end: t(new Date(bed.getTime() + (total + awake) * 6e4)), deep_min: deep, rem_min: rem, core_min: total - deep - rem, awake_min: awake, resp_avg: last ? 14.2 : 14.5, spo2_avg: .97, wrist_temp_delta: last ? .1 : .2 });
 	}
 	const curve = [51, 50, 49, 48, 49, 54, 118, 131, 82, 71, 68, 70, 74, 76, 71, 69, 72, 75, 79, 74, 70, 66, 61, 55];
-	const run = workouts.filter(w => w.activity === "running" && w.title === "Longão").at(-1), km = Math.floor(run.distance_km), pace = run.duration_min * 60 / run.distance_km;
+	const run = workouts.filter(w => w.activity === "running" && w.title === TITLE.running[2]).at(-1), km = Math.floor(run.distance_km), pace = run.duration_min * 60 / run.distance_km;
 	const splits = Array.from({ length: km }, (_, i) => Math.round(pace + 9 - i * 1.1 + around(0, 7))), split_hr = splits.map((_, i) => Math.round(138 + 17 * (1 - Math.exp(-i / 4)) + i * .35 + around(0, 1.6)));
-	const upcoming = []; for (let i = 0; i < 35; i++) { const d = ago(-i), p = i ? plan[d.getDay()] : ["running", 50, 1]; if (p) upcoming.push({ date: iso(d), activity: p[0], title: i ? TITLE[p[0]][p[2]] : "Tiros de 800 m", duration_min: p[1] }); }
+	const upcoming = []; for (let i = 0; i < 35; i++) { const d = ago(-i), p = i ? plan[d.getDay()] : ["running", 50, 1]; if (p) upcoming.push({ date: iso(d), activity: p[0], title: TITLE[p[0]][p[2]], duration_min: p[1] }); }
 	const race = new Date(2027, 3, 4) > now ? "2027-04-04" : iso(ago(-97));
 	return {
-		today: iso(now), name: null, verdict: { headline: "Hoje é dia de forçar." }, targets: { sleep_h: 7.5, kcal: 2400, protein_g: 135, carbs_g: 300, fat_g: 75, water_ml: 2500, steps: 10000 },
+		today: iso(now), name: null, verdict: { headline: tr("Hoje é dia de forçar.", "Push today.") }, targets: { sleep_h: 7.5, kcal: 2400, protein_g: 135, carbs_g: 300, fat_g: 75, water_ml: 2500, steps: 10000 },
 		baselines: { hrv: { mean: 61, sd: 6 }, rhr: { mean: 52.5, sd: 1.6 } }, days, nights, workouts, load, heart_hours: curve.map((v, h) => ({ hour: h, avg: v, min: v - 6, max: v + (v > 100 ? 24 : 13) })),
 		vo2_months: [43.6, 43.9, 44.1, 44.6, 44.8, 45.3, 45.1, 45.6, 46.0, 46.3, 46.8, 47.1], profile: { age: 34, sex: "male" },
 		last_run: { ...run, splits, split_hr, zones_min: [8, .52, .3, .06, .02].map((z, i) => Math.round(run.duration_min * (i ? z : .1))), recovery_bpm: 31 },
-		meals: [["7h10", "Pão, ovos e café", 520], ["10h05", "Banana e iogurte", 260], ["12h40", "Arroz, feijão, frango e salada", 860]],
-		race: { name: "Maratona de São Paulo", date: race, target: "3:45:00", pace: "5:20", phases: [["Base", 28], ["Construção", 35], ["Pico", 20], ["Polimento", 14]] }, upcoming,
+		meals: EN ? [["7:10", "Toast, eggs and coffee", 520], ["10:05", "Banana and yogurt", 260], ["12:40", "Rice, chicken and salad", 860]] : [["7h10", "Pão, ovos e café", 520], ["10h05", "Banana e iogurte", 260], ["12h40", "Arroz, feijão, frango e salada", 860]],
+		race: { name: tr("Maratona de São Paulo", "Spring marathon"), date: race, target: "3:45:00", pace: "5:20", phases: [["Base", 28], [tr("Construção", "Build"), 35], [tr("Pico", "Peak"), 20], [tr("Polimento", "Taper"), 14]] }, upcoming,
 		records: [["5 km", "23:41"], ["10 km", "49:20"], ["21 km", "1:49:05"]]
 	};
 })();
